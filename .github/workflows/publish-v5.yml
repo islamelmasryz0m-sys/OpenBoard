@@ -2,6 +2,10 @@ name: Publish v5 download link
 
 on:
   workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Build run to publish"
+        required: true
 
 permissions:
   contents: write
@@ -15,7 +19,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: OpenBoard-MrIslam-v5-Windows
-          run-id: 47648816231
+          run-id: ${{ inputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: out
 

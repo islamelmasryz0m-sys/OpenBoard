@@ -1,0 +1,30 @@
+name: Publish v5 download link
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the v5 build
+        uses: actions/download-artifact@v4
+        with:
+          name: OpenBoard-MrIslam-v5-Windows
+          run-id: 47648816231
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out
+
+      - name: Make a release with the file
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -la out
+          gh release create v5 out/OpenBoard-MrIslam-v5-Windows.zip \
+            --repo "${{ github.repository }}" --target master \
+            --title "OpenBoard Mr Islam v5" \
+            --notes "OpenBoard 1.7.7 + Mr. Islam changes (v5): dotted lines page. Unzip into a new folder and run OpenBoard.exe."

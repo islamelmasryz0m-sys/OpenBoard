@@ -1,0 +1,16 @@
+name: Remove v5 download link
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete the v5 release and its tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release delete v5 --repo "${{ github.repository }}" --cleanup-tag --yes

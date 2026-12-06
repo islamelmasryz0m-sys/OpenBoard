@@ -1,4 +1,4 @@
-name: Build OpenBoard Mr Islam v4 (Windows)
+name: Build OpenBoard Mr Islam v5 (Windows)
 
 on:
   workflow_dispatch:
@@ -116,15 +116,15 @@ jobs:
           if (Test-Path "OpenBoard\resources\mrislam\stickers") {
             Copy-Item "OpenBoard\resources\mrislam\stickers\*" "$product\stickers" -Force
           }
-          $out = "OpenBoard-MrIslam-v4"
+          $out = "OpenBoard-MrIslam-v5"
           if (Test-Path $out) { Remove-Item $out -Recurse -Force }
           Copy-Item $product $out -Recurse
           Get-ChildItem $out -Recurse -Include *.pdb,*.ilk,*.exp | Remove-Item -Force
-          Compress-Archive -Path $out -DestinationPath "OpenBoard-MrIslam-v4-Windows.zip" -CompressionLevel Optimal
+          Compress-Archive -Path $out -DestinationPath "OpenBoard-MrIslam-v5-Windows.zip" -CompressionLevel Optimal
 
       - name: Upload the ready-to-run ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: OpenBoard-MrIslam-v4-Windows
-          path: OpenBoard-MrIslam-v4-Windows.zip
+          name: OpenBoard-MrIslam-v5-Windows
+          path: OpenBoard-MrIslam-v5-Windows.zip
           retention-days: 90
